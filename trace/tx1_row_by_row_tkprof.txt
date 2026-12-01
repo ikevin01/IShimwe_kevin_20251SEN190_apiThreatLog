@@ -1,0 +1,221 @@
+
+TKPROF: Release 23.0.0.0.0 - Development on Tue Dec 1 15:39:55 2026
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: /opt/oracle/diag/rdbms/free/FREE/trace/FREE_ora_509_TX1_ROW_BY_ROW.trc
+Trace file version:
+   Version 23.26.3.0.0
+   Build label:    RDBMS_23.26.3.0.0DBRU_LINUX.X64_260704
+Sort options: exeela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: 5f1pkgkn3fyfw Plan Hash: 1538709619
+
+SELECT (NVL(URL_BADWORDS, 0) + NVL(BODY_BADWORDS, 0)) * 15 + 
+  (NVL(URL_SPECIAL_CHARS, 0) + NVL(BODY_SPECIAL_CHARS, 0)) * 2 
+FROM
+ REQUEST_LEXICAL_METRICS WHERE LOG_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute    100      0.00       0.01          0          0          1           0
+Fetch      100      0.00       0.00          0        200          0         100
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      201      0.01       0.01          0        200          1         100
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID REQUEST_LEXICAL_METRICS (cr=2 pr=0 pw=0 time=37 us starts=1 direct read=0 direct write=0 cost=2 size=65 card=1)
+         1          1          1   INDEX UNIQUE SCAN UQ_REQUEST_LEXICAL_METRICS_LOG (cr=1 pr=0 pw=0 time=24 us starts=1 direct read=0 direct write=0 cost=1 size=0 card=1)(object id 73468)
+
+********************************************************************************
+
+SQL ID: 03xu8cqrznmqg Plan Hash: 0
+
+DECLARE
+    v_score   NUMBER;
+    v_total   NUMBER := 0;
+    v_cnt     NUMBER := 0;
+BEGIN
+    FOR rec IN (SELECT log_id FROM request_logs FETCH FIRST 100 ROWS ONLY) LOOP
+        SELECT (NVL(url_badwords, 0) + NVL(body_badwords, 0)) * 15
+               + (NVL(url_special_chars, 0) + NVL(body_special_chars, 0)) * 2
+          INTO v_score
+          FROM request_lexical_metrics
+         WHERE log_id = rec.log_id;
+        v_total := v_total + v_score;
+        v_cnt   := v_cnt + 1;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('TX1 Row-by-Row processed ' || v_cnt || ' rows; total_raw_score=' || v_total);
+END;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.04       0.04          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.05       0.05          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 136  
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 136  
+********************************************************************************
+
+SQL ID: 9babjv8yq8ru3 Plan Hash: 0
+
+BEGIN DBMS_OUTPUT.GET_LINES(:LINES, :NUMLINES); END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           2
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0          0          0           2
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136  
+********************************************************************************
+
+SQL ID: 2bus1mn0wj97g Plan Hash: 3504065160
+
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE 
+  RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false')
+   NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ 
+  NVL(SUM(C1),0), NVL(SUM(C2),0) 
+FROM
+ (SELECT /*+ NO_PARALLEL("REQUEST_LOGS") FULL("REQUEST_LOGS") 
+  NO_PARALLEL_INDEX("REQUEST_LOGS") */ 1 AS C1, 1 AS C2 FROM 
+  "KEVIN_ADMIN"."REQUEST_LOGS" "REQUEST_LOGS") SAMPLESUB
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0          0          0           2
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.00       0.00          0          0          0           2
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 2)
+Number of plan statistics captured: 2
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  RESULT CACHE  cpjzt8q4dr0xx6wnctm2axr243 (cr=0 pr=0 pw=0 time=18 us starts=1 direct read=0 direct write=0)
+         0          0          0   SORT AGGREGATE (cr=0 pr=0 pw=0 time=0 us starts=0 direct read=0 direct write=0)
+         0          0          0    TABLE ACCESS FULL REQUEST_LOGS (cr=0 pr=0 pw=0 time=0 us starts=0 direct read=0 direct write=0 cost=3 size=0 card=409)
+
+********************************************************************************
+
+SQL ID: 7ht58urysrbak Plan Hash: 3608271138
+
+SELECT LOG_ID 
+FROM
+ REQUEST_LOGS FETCH FIRST 100 ROWS ONLY
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.05       0.05          0          4          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0          4          0         100
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.06       0.06          0          8          0         100
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+       100        100        100  COUNT STOPKEY (cr=4 pr=0 pw=0 time=2137 us starts=1 direct read=0 direct write=0)
+       100        100        100   INDEX FAST FULL SCAN PK_REQUEST_LOGS (cr=4 pr=0 pw=0 time=2033 us starts=1 direct read=0 direct write=0 cost=2 size=1950 card=150)(object id 73466)
+
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.04       0.04          0          0          0           0
+Execute      4      0.00       0.01          0          0          0           3
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        8      0.05       0.05          0          0          0           3
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        7      0.09       0.09          0          4          0           0
+Execute    106      0.01       0.01          0          0          6           1
+Fetch      106      0.00       0.00          0        208          0         203
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      219      0.11       0.10          0        212          6         204
+
+Misses in library cache during parse: 6
+Misses in library cache during execute: 4
+
+    7  user  SQL statements in session.
+    3  internal SQL statements in session.
+   10  SQL statements in session.
+********************************************************************************
+Trace file: /opt/oracle/diag/rdbms/free/FREE/trace/FREE_ora_509_TX1_ROW_BY_ROW.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  
+       1  session in tracefile.
+       7  user  SQL statements in trace file.
+       3  internal SQL statements in trace file.
+      10  SQL statements in trace file.
+       9  unique SQL statements in trace file.
+     446  lines in trace file.
+       0  elapsed seconds in trace file.
+
+
