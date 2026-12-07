@@ -1,0 +1,9 @@
+apiVersion: 1
+datasources:
+  - name: OraclePDB_SecurityBridge
+    type: yesoreyeram-infinity-datasource
+    uid: oracle_pdb_bridge
+    access: proxy
+    isDefault: true
+    jsonData:
+      url: http://host.docker.internal:8090

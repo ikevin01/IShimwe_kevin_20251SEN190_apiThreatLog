@@ -1,0 +1,101 @@
+{
+  "uid": "kevin-api-threat-soc",
+  "title": "API Threat Detection & Audit Governance (B_20251SEN190_KEVIN_API_DB)",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total API Requests (REQUEST_LOGS)",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "oracle_pdb_bridge" },
+      "targets": [
+        { "refId": "A", "type": "json", "source": "url", "url": "http://host.docker.internal:8090/api/kpis", "url_options": { "method": "GET" }, "columns": [{ "selector": "TOTAL_REQUESTS", "text": "Total Requests", "type": "number" }] }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Detected Threats (SECURITY_THREATS)",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "oracle_pdb_bridge" },
+      "targets": [
+        { "refId": "A", "type": "json", "source": "url", "url": "http://host.docker.internal:8090/api/kpis", "url_options": { "method": "GET" }, "columns": [{ "selector": "TOTAL_THREATS", "text": "Detected Threats", "type": "number" }] }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Active IP Quarantines (IP_QUARANTINE_LIST)",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "oracle_pdb_bridge" },
+      "targets": [
+        { "refId": "A", "type": "json", "source": "url", "url": "http://host.docker.internal:8090/api/kpis", "url_options": { "method": "GET" }, "columns": [{ "selector": "ACTIVE_QUARANTINES", "text": "Active Bans", "type": "number" }] }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Denied DML Attempts (Weekday / Holiday / SQLi Guard)",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "oracle_pdb_bridge" },
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "red" } } },
+      "targets": [
+        { "refId": "A", "type": "json", "source": "url", "url": "http://host.docker.internal:8090/api/kpis", "url_options": { "method": "GET" }, "columns": [{ "selector": "DENIED_DML", "text": "Denied DML", "type": "number" }] }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "barchart",
+      "title": "Threats by Attack Category (SECURITY_THREATS)",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "oracle_pdb_bridge" },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "url": "http://host.docker.internal:8090/api/threats_by_type",
+          "url_options": { "method": "GET" },
+          "columns": [
+            { "selector": "THREAT_TYPE", "text": "Threat Type", "type": "string" },
+            { "selector": "THREAT_COUNT", "text": "Threat Count", "type": "number" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Denied DML Attempts per User & Table (DML_AUDIT_LOG)",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "oracle_pdb_bridge" },
+      "targets": [
+        { "refId": "A", "type": "json", "source": "url", "url": "http://host.docker.internal:8090/api/denied_by_user", "url_options": { "method": "GET" } }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Oracle PDB Health & Governance Status (B_20251SEN190_KEVIN_API_DB)",
+      "gridPos": { "x": 0, "y": 12, "w": 24, "h": 4 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "oracle_pdb_bridge" },
+      "targets": [
+        { "refId": "A", "type": "json", "source": "url", "url": "http://host.docker.internal:8090/api/db_health", "url_options": { "method": "GET" } }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Live DML Audit Log Stream (ALLOWED & DENIED Transactions)",
+      "gridPos": { "x": 0, "y": 16, "w": 24, "h": 9 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "oracle_pdb_bridge" },
+      "targets": [
+        { "refId": "A", "type": "json", "source": "url", "url": "http://host.docker.internal:8090/api/audit_log", "url_options": { "method": "GET" } }
+      ]
+    }
+  ]
+}

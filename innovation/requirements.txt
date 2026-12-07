@@ -1,0 +1,2 @@
+oracledb>=2.4.0
+streamlit>=1.38.0

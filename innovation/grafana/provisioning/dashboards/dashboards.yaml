@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: API_Threat_Security_Monitoring
+    orgId: 1
+    folder: API Threat SOC
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
